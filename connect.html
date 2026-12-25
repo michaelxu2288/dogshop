@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Connect Claude to dogshop</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap">
+    <style>
+        :root { color-scheme: light dark; --bg: #f2f3ef; --ink: #1a1c20; --dim: #5f646d; --line: #d5d8d1; --denim: #27457c; --tall: 'Barlow Condensed', 'Arial Narrow', sans-serif; }
+        @media (prefers-color-scheme: dark) { :root { --bg: #14161a; --ink: #ecece8; --dim: #9aa0aa; --line: #2b2f36; --denim: #a9c1f0; } }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+        main { max-width: 560px; margin: 0 auto; padding: 48px 16px 96px; }
+        button { font: inherit; color: inherit; }
+        :focus-visible { outline: 2px solid var(--denim); outline-offset: 2px; }
+        [hidden] { display: none !important; }
+        h1 { margin: 0; font: 700 44px/0.95 var(--tall); }
+        .lede { margin: 12px 0 0; color: var(--dim); }
+        ul { margin: 16px 0 0; padding-left: 20px; }
+        li { margin-top: 6px; }
+        .warn { margin: 20px 0 0; padding: 12px 14px; border-left: 4px solid var(--ink); }
+        .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+        .go { padding: 10px 20px; color: var(--bg); background: var(--ink); border: 0; border-radius: 4px; cursor: pointer; }
+        .go:disabled { opacity: 0.5; cursor: default; }
+        .quiet { padding: 0; color: var(--denim); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+        .notice { margin: 24px 0 0; color: var(--dim); }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Connect Claude to the hunt</h1>
+        <p class="lede" id="lede">Claude is asking to work on the dogshop hunt.</p>
+        <div id="ask" hidden>
+            <ul>
+                <li>It can read every search, private ones included.</li>
+                <li>It acts as the agent named duet, with the same rights Muse has.</li>
+                <li>It never sees your Google account or your password.</li>
+            </ul>
+            <p class="warn">Allow this only if you added this connector in your own Claude settings a moment ago. If a link brought you here, press Cancel.</p>
+        </div>
+        <p class="notice" id="notice" role="status">Loading...</p>
+        <div class="row">
+            <button class="go" id="sign-in" type="button" hidden>Sign in with Google</button>
+            <button class="go" id="allow" type="button" hidden>Allow</button>
+            <button class="quiet" id="deny" type="button" hidden>Cancel</button>
+        </div>
+    </main>
+    <script type="module" src="/src/connect.js"></script>
+</body>
+</html>

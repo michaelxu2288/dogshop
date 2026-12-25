@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>dogshop</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&display=swap">
+    <style>
+        :root { color-scheme: light dark; --bg: #f2f3ef; --ink: #1a1c20; --dim: #5f646d; --line: #d5d8d1; --tile: #e3e5de; --denim: #27457c; --tag: #1a1c20; --tag-ink: #f2f3ef; --bad: #a3261d; --tall: 'Inter Tight', system-ui, sans-serif; }
+        @media (prefers-color-scheme: dark) { :root { --bg: #14161a; --ink: #ecece8; --dim: #9aa0aa; --line: #2b2f36; --tile: #20242a; --denim: #a9c1f0; --bad: #ff9a8f; --tag: #ecece8; --tag-ink: #14161a; } }
+        * { box-sizing: border-box; }
+        body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+        a { color: var(--denim); }
+        button, input, textarea, select { font: inherit; color: inherit; }
+        :focus-visible { outline: 2px solid var(--denim); outline-offset: 2px; }
+        [hidden] { display: none !important; }
+
+        .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+        h1 { margin: 0; font: 700 32px/1 var(--tall); letter-spacing: -0.02em; }
+        .lede { margin: 8px 0 0; max-width: 60ch; color: var(--dim); }
+        .who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+        .who span { color: var(--dim); font-size: 13px; }
+        .go { padding: 8px 16px; color: var(--bg); background: var(--ink); border: 0; border-radius: 4px; cursor: pointer; }
+        .go:disabled { opacity: 0.5; cursor: default; }
+        .plain { padding: 7px 12px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 4px; text-decoration: none; cursor: pointer; }
+        .quiet { padding: 0; color: var(--denim); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+
+        .ask { margin: 24px 0 0; max-width: 620px; }
+        .ask label, .field label { display: block; margin-bottom: 4px; font-weight: 600; }
+        .ask textarea, .field input, .field textarea, .field select, .tools input { display: block; width: 100%; padding: 9px 11px; font-size: 16px; background: transparent; border: 1px solid var(--line); border-radius: 4px; }
+        .ask textarea, .field textarea { resize: vertical; }
+        .ask-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+        .ask-row span, .hint { color: var(--dim); font-size: 13px; }
+        .trap { position: absolute; left: -9999px; }
+
+        .notice { margin: 24px 0 0; color: var(--dim); }
+        .tools { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 28px -16px 0; padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+        .tools input { flex: 1 1 200px; width: auto; max-width: 320px; padding: 7px 10px; }
+        .views { display: flex; flex-wrap: wrap; gap: 6px; }
+        .views button { padding: 6px 12px; background: transparent; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+        .views button[aria-pressed="true"] { color: var(--bg); background: var(--ink); border-color: var(--ink); }
+
+        .day { padding: 30px 0 4px; border-bottom: 1px solid var(--line); }
+        .day-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+        .day-head span, details.day > summary span { color: var(--dim); font: 400 13px/1.4 system-ui, sans-serif; }
+        details.day > summary { font: 600 20px/1.2 var(--tall); cursor: pointer; padding-bottom: 26px; }
+        details.day[open] > summary { padding-bottom: 0; }
+        h2 { margin: 0; font: 600 24px/1.15 var(--tall); overflow-wrap: anywhere; }
+        .rack { margin: 26px 0 30px; }
+        .rack-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+        .rack h3 { margin: 0; font: 600 17px/1.25 var(--tall); color: var(--ink); overflow-wrap: anywhere; }
+        .rack .grid { margin-top: 14px; }
+        .specs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; }
+        .specs li { padding: 2px 8px; border: 1px solid var(--line); border-radius: 3px; }
+        .specs .mine { color: var(--tag-ink); background: var(--tag); border-color: var(--tag); }
+        .brief { margin: 8px 0 0; max-width: 75ch; color: var(--dim); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+        .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; margin: 0; padding: 0; list-style: none; }
+        @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 16px; } }
+        @media (min-width: 960px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+        .find { min-width: 0; overflow-wrap: anywhere; }
+        .find > a { display: block; color: inherit; text-decoration: none; }
+        .find > a:hover .name { text-decoration: underline; }
+        .shot { position: relative; display: block; aspect-ratio: 1; margin-bottom: 10px; overflow: hidden; background: var(--tile); border-radius: 4px; }
+        .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .shot.bare { background: repeating-linear-gradient(135deg, var(--tile) 0 10px, transparent 10px 20px), var(--bg); border: 1px solid var(--line); }
+        .shot.bare::before { content: attr(data-market); position: absolute; inset: 0; display: grid; place-items: center; font: 600 16px/1 var(--tall); color: var(--dim); }
+        .price { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; font: 600 15px/1.3 var(--tall); color: var(--tag-ink); background: var(--tag); border-radius: 3px; }
+        .name { display: -webkit-box; overflow: hidden; font-weight: 600; line-height: 1.3; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+        .facts { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 4px 0 0; font-size: 13px; }
+        .facts .was { color: var(--dim); text-decoration: line-through; }
+        .why { margin: 4px 0 0; color: var(--dim); font-size: 13px; line-height: 1.4; }
+        .find > .quiet { margin-top: 4px; color: var(--bad); font-size: 13px; }
+
+        .log { margin: 24px 0 0; }
+        .log summary { color: var(--denim); cursor: pointer; }
+        .list { margin: 10px 0 0; padding: 0; list-style: none; }
+        .list > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+        .list strong { font-weight: 600; }
+        .list .specs { margin: 0; }
+        .list .dim { color: var(--dim); font-size: 13px; }
+        .log dl { margin: 12px 0 0; }
+        .log dt { margin-top: 12px; font-weight: 600; }
+        .log dd { margin: 2px 0 0; max-width: 80ch; color: var(--dim); white-space: pre-wrap; }
+
+        dialog { width: min(520px, calc(100vw - 24px)); padding: 22px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+        dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+        dialog h2 { margin-bottom: 4px; }
+        .field { margin-top: 14px; }
+        .field.check label { display: flex; gap: 8px; align-items: center; font-weight: 400; }
+        .field.check input { width: auto; }
+        .ends { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 20px; }
+        .ends .danger { margin-left: auto; color: var(--bad); }
+        .gate { min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; }
+        .gate-box { width: min(380px, 100%); display: grid; gap: 14px; }
+        .gate-box h1 { font-size: 40px; }
+        .gate-box p { margin: 0; color: var(--dim); }
+        .gate-box .go, .gate-box .plain { width: 100%; padding: 11px 16px; font-weight: 600; text-align: center; }
+        #edit-note { min-height: 20px; margin: 12px 0 0; color: var(--bad); font-size: 13px; }
+
+        .shell { max-width: 1440px; margin: 0 auto; padding: 24px 16px 96px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "card" "body"; gap: 0 36px; }
+        .side { grid-area: side; display: none; }
+        .head { grid-area: head; }
+        .card { grid-area: card; align-self: start; margin: 18px 0 0; padding: 16px; border: 1px solid var(--line); border-radius: 6px; }
+        .body { grid-area: body; min-width: 0; }
+        .side-title { margin: 20px 0 6px; padding-left: 10px; font-size: 13px; font-weight: 600; color: var(--dim); }
+        .side-list { margin: 0; padding: 0; list-style: none; }
+        .side-list button { display: block; width: 100%; padding: 5px 8px; font-size: 14px; line-height: 1.3; text-align: left; color: var(--ink); background: none; border: 0; border-left: 2px solid transparent; cursor: pointer; }
+        .side-list button:hover { background: var(--tile); }
+        .side-list button[aria-current="true"] { font-weight: 600; border-left-color: var(--denim); }
+        .side-list .dim { display: block; color: var(--dim); font-size: 12px; font-weight: 400; }
+        .side-help { margin: -4px 0 6px; padding-left: 10px; color: var(--dim); font-size: 12px; }
+        .side-main { margin-top: 16px; }
+        .side-main button { font-weight: 600; color: var(--denim); }
+        .side-dim button { color: var(--dim); font-size: 13px; }
+        details.others { margin: 4px 0 26px; }
+        details.others > summary { color: var(--denim); cursor: pointer; }
+        .pick { position: sticky; top: 0; z-index: 2; display: flex; gap: 8px; margin: 18px -16px 0; padding: 10px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+        .pick select { flex: 1 1 0; min-width: 0; padding: 8px; font-size: 15px; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; }
+        .card .card-title { margin: 0 0 6px; font: 700 26px/1.1 var(--tall); }
+        .card .hint { margin: 0; }
+        .card .go { margin-top: 12px; }
+        .card .ask { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--line); }
+        .card .ask label { font-weight: 600; }
+        .card-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0 10px; }
+        .card-row .go { margin: 0; }
+        .mine-list { margin: 10px 0 0; padding: 0; list-style: none; }
+        .mine-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; }
+        .mine-list li span { flex: 1 1 100%; overflow-wrap: anywhere; }
+        .mine-list .quiet { font-size: 13px; }
+        .specs .held { color: var(--bg); background: var(--dim); border-color: var(--dim); }
+        .day { scroll-margin-top: 64px; }
+        @media (min-width: 1100px) {
+            .shell { grid-template-columns: 200px minmax(0, 1fr) 250px; grid-template-rows: auto 1fr; grid-template-areas: "side head card" "side body card"; }
+            .side { display: block; position: sticky; top: 0; align-self: start; max-height: 100vh; overflow-y: auto; scrollbar-width: thin; padding: 4px 0 24px; }
+            .card { position: sticky; top: 16px; margin: 0; }
+            .pick { display: none !important; }
+            .day { scroll-margin-top: 16px; }
+        }
+    </style>
+</head>
+<body data-gate="1">
+    <section class="gate" id="gate" hidden>
+        <div class="gate-box">
+            <h1>dogshop</h1>
+            <p>Tell it the exact piece you want. It checks eBay, Depop, Poshmark, Grailed, Etsy and Facebook Marketplace twice a day and shows you what matches.</p>
+            <button class="go" id="gate-in" type="button">Sign in with Google</button>
+            <button class="plain" id="gate-guest" type="button">Continue as guest</button>
+        </div>
+    </section>
+    <div class="shell" id="app">
+        <nav class="side" id="side" aria-label="Days and searches" hidden>
+            <ul class="side-list side-main" id="view-list"></ul>
+            <p class="side-title">Searches</p>
+            <p class="side-help">Pick one to see only its finds.</p>
+            <ul class="side-list" id="search-list"></ul>
+            <p class="side-title">Jump to a day</p>
+            <ul class="side-list" id="day-list"></ul>
+            <p class="side-title" id="others-title" hidden>Other people's searches</p>
+            <ul class="side-list side-dim" id="others-list"></ul>
+        </nav>
+        <header class="head">
+            <h1>dogshop</h1>
+            <p class="lede">Secondhand clothes that match what people asked for, checked twice a day. Choose a search to see only its finds.</p>
+        </header>
+        <aside class="card" id="card">
+            <div id="out">
+                <div id="out-pitch" hidden>
+                    <h2 class="card-title">Save your searches</h2>
+                    <p class="hint">Sign in to make any search here your own, set your size and price, or start a new one. Your searches are private: other visitors never see them.</p>
+                    <button class="go" id="sign-in" type="button">Sign in with Google</button>
+                </div>
+                <form class="ask" id="ask">
+                    <label for="ask-text">Or just ask for something</label>
+                    <textarea id="ask-text" name="text" rows="2" maxlength="300" required placeholder="An item, a size, a price range"></textarea>
+                    <input class="trap" name="company_url" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <div class="ask-row">
+                        <button class="plain" type="submit">Send request</button>
+                        <span id="ask-note" role="status">Requests are public and join the next hunt.</span>
+                    </div>
+                </form>
+            </div>
+            <div id="in" hidden>
+                <h2 class="card-title">Your searches</h2>
+                <p class="hint" id="used"></p>
+                <ul class="mine-list" id="mine-list"></ul>
+                <div class="card-row">
+                    <button class="go" id="new-search" type="button">New search</button>
+                </div>
+                <button class="quiet" id="sign-out" type="button">Sign out</button>
+            </div>
+        </aside>
+        <div class="body">
+            <div class="pick" id="pick" hidden>
+                <select id="pick-search" aria-label="Show one search"></select>
+                <select id="pick-day" aria-label="Jump to a day"></select>
+            </div>
+            <p class="notice" id="notice" role="status">Loading...</p>
+            <div id="racks"></div>
+            <details class="log" id="log" hidden>
+                <summary>Hunt notes</summary>
+                <dl id="log-list"></dl>
+            </details>
+        </div>
+    </div>
+
+    <dialog id="editor">
+        <form id="edit">
+            <h2 id="edit-title">New search</h2>
+            <p class="hint" id="edit-hint">The next hunt picks this up, at 8:20 AM or 3:00 PM Central.</p>
+            <div class="field">
+                <label for="edit-query">Item</label>
+                <input id="edit-query" name="query" maxlength="200" required placeholder="Be specific: wide-leg sweatpants, not sweatpants">
+            </div>
+            <div class="field">
+                <label for="edit-size">Size</label>
+                <input id="edit-size" name="size" maxlength="60" placeholder="M, or 30 waist, or 11.5 for shoes">
+            </div>
+            <div class="field">
+                <label for="edit-length">Length for tops, inseam for pants</label>
+                <input id="edit-length" name="length" maxlength="30" placeholder="27 in, or 30 in">
+            </div>
+            <div class="field">
+                <label for="edit-price">Max price in dollars, shipping included</label>
+                <input id="edit-price" name="max_price" type="number" inputmode="decimal" min="1" max="1000000" step="0.01" placeholder="50">
+            </div>
+            <div class="field">
+                <label for="edit-notes">Notes for the hunter</label>
+                <textarea id="edit-notes" name="notes" rows="3" maxlength="500" placeholder="Era, label, fabric, colours, what to skip"></textarea>
+            </div>
+            <div class="field check" id="edit-open-row" hidden>
+                <label><input name="open" type="checkbox"> Public search, shown to everyone</label>
+            </div>
+            <p id="edit-note" role="status"></p>
+            <div class="ends">
+                <button class="go" type="submit">Save search</button>
+                <button class="plain" id="edit-cancel" type="button">Cancel</button>
+                <button class="quiet danger" id="edit-delete" type="button" hidden>Delete search</button>
+            </div>
+        </form>
+    </dialog>
+    <script type="module" src="/src/page.js"></script>
+</body>
+</html>
